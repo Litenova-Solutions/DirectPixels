@@ -8,7 +8,8 @@
   <p><strong>Sub-millisecond, zero-dependency Native AOT windowing and SIMD 2D pixel surface for .NET 11.</strong></p>
 
   <p>
-    <a href="https://www.nuget.org/packages/DirectPixels.Wayland"><img src="https://img.shields.io/nuget/v/DirectPixels.Wayland?color=EFA73A&labelColor=0F1B33&label=NuGet" alt="NuGet"></a>
+    <a href="https://www.nuget.org/packages/DirectPixels.Abstractions"><img src="https://img.shields.io/nuget/v/DirectPixels.Abstractions?color=EFA73A&labelColor=0F1B33&label=NuGet" alt="NuGet"></a>
+    <a href="https://www.nuget.org/packages/DirectPixels.Abstractions"><img src="https://img.shields.io/nuget/dt/DirectPixels.Abstractions?color=EFA73A&labelColor=0F1B33&label=Downloads" alt="NuGet Downloads"></a>
     <a href="https://github.com/Litenova-Solutions/DirectPixels/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/Litenova-Solutions/DirectPixels/ci.yml?branch=main&label=CI&labelColor=0F1B33" alt="CI"></a>
     <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-0F1B33.svg" alt="License: MIT"></a>
     <a href="#building"><img src="https://img.shields.io/badge/.NET%2011-Native%20AOT-EFA73A.svg?labelColor=0F1B33" alt=".NET 11 Native AOT"></a>
@@ -17,7 +18,6 @@
   <p>
     <a href="#features">Features</a> &middot;
     <a href="#performance">Performance</a> &middot;
-    <a href="#packages">Packages</a> &middot;
     <a href="#installation">Installation</a> &middot;
     <a href="#quick-start">Quick Start</a> &middot;
     <a href="#architecture">Architecture</a> &middot;
@@ -68,31 +68,37 @@ Reproduce locally:
 dotnet run --project benchmarks/DirectPixels.Benchmarks/DirectPixels.Benchmarks.csproj -c Release -- --filter "*"
 ```
 
-## Packages
-
-| Package | Responsibility | Public Entry Point |
-| --- | --- | --- |
-| `DirectPixels.Abstractions` | OS-agnostic windowing, input, clipboard, drag-and-drop, and 2D pixel canvas contracts (`IWindowFactory`, `IWindow`, `IPixelCanvas`, `IPixelImageStore`, `IWindowEventSource`, `IWindowChrome`, `IClipboard`, `WindowEvent`) | `IWindowFactory`, `IWindow`, `IPixelCanvas` |
-| `DirectPixels.Raster` | Cross-platform SIMD (`Vector256` / `Vector128`) BGRA8888 2D compositor, image store, and headless offscreen window surface | `RasterCanvasFactory`, `OffscreenWindowFactory`, `IRasterCanvas` |
-| `DirectPixels.Wayland` | Direct Linux Wayland `wl_shm` windowing, fractional DPI scaling, keyboard/pointer input, clipboard, and drag-and-drop host | `WaylandWindowFactory` |
-
-Planned `0.x` backends sharing `DirectPixels.Abstractions` and `DirectPixels.Raster`: `DirectPixels.Windows` (`0.2.0`, Win32 `CreateDIBSection` / `BitBlt` / Per-Monitor DPI V2), `DirectPixels.MacOS` (`0.3.0`, AppKit `NSWindow` / `CALayer`), and optional `DirectPixels.Sdl2` for X11 fallback.
-
 ## Installation
 
-For Linux Wayland desktop applications (brings in `DirectPixels.Raster` and `DirectPixels.Abstractions` transitively):
+Choose the package that matches your target project:
+
+| Package | NuGet | Install When Building | Includes Transitively |
+| --- | --- | --- | --- |
+| [`DirectPixels.Wayland`](https://www.nuget.org/packages/DirectPixels.Wayland) | [![NuGet](https://img.shields.io/nuget/v/DirectPixels.Wayland?color=EFA73A&labelColor=0F1B33&label=NuGet)](https://www.nuget.org/packages/DirectPixels.Wayland) | Linux Wayland desktop apps (`WaylandWindowFactory`: `wl_shm`, `xdg-shell`, fractional DPI, keyboard/pointer input, clipboard, drag-and-drop) | `DirectPixels.Raster`, `DirectPixels.Abstractions` |
+| [`DirectPixels.Raster`](https://www.nuget.org/packages/DirectPixels.Raster) | [![NuGet](https://img.shields.io/nuget/v/DirectPixels.Raster?color=EFA73A&labelColor=0F1B33&label=NuGet)](https://www.nuget.org/packages/DirectPixels.Raster) | Headless/offscreen rendering, image export, or CI visual tests (`RasterCanvasFactory`, `OffscreenWindowFactory`, `IRasterCanvas`) | `DirectPixels.Abstractions` |
+| [`DirectPixels.Abstractions`](https://www.nuget.org/packages/DirectPixels.Abstractions) | [![NuGet](https://img.shields.io/nuget/v/DirectPixels.Abstractions?color=EFA73A&labelColor=0F1B33&label=NuGet)](https://www.nuget.org/packages/DirectPixels.Abstractions) | OS-agnostic UI or rendering libraries that only need contracts (`IWindowFactory`, `IWindow`, `IPixelCanvas`, `WindowEvent`) | None |
+
+Linux Wayland desktop app:
 
 ```bash
 dotnet add package DirectPixels.Wayland
 ```
 
-For headless / offscreen rendering only:
+Headless / offscreen rendering only:
 
 ```bash
 dotnet add package DirectPixels.Raster
 ```
 
+Shared OS-agnostic UI or rendering library:
+
+```bash
+dotnet add package DirectPixels.Abstractions
+```
+
 On Linux, native runtime libraries (`libwayland-client.so.0`, `libxkbcommon.so.0`, `libwayland-cursor.so.0`) are probed dynamically at runtime via `NativeLibrary.TryLoad` with zero link-time ELF coupling.
+
+Planned `0.x` backends sharing `DirectPixels.Abstractions` and `DirectPixels.Raster`: `DirectPixels.Windows` (`0.2.0`, Win32 `CreateDIBSection` / `BitBlt` / Per-Monitor DPI V2), `DirectPixels.MacOS` (`0.3.0`, AppKit `NSWindow` / `CALayer`), and optional `DirectPixels.Sdl2` for X11 fallback.
 
 ## Quick Start
 
