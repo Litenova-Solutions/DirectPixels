@@ -5,7 +5,7 @@
     <img src="https://raw.githubusercontent.com/Litenova-Solutions/DirectPixels/main/assets/logo/png/lockup-on-light-480h.png" alt="DirectPixels" height="72">
   </picture>
 
-  <p><strong>Zero-dependency Native AOT windowing and SIMD 2D pixel surface library for .NET 11.</strong></p>
+  <p><strong>Sub-millisecond, zero-dependency Native AOT windowing and SIMD 2D pixel surface for .NET 11.</strong></p>
 
   <p>
     <a href="https://www.nuget.org/packages/DirectPixels.Wayland"><img src="https://img.shields.io/nuget/v/DirectPixels.Wayland?color=EFA73A&labelColor=0F1B33&label=NuGet" alt="NuGet"></a>
@@ -27,7 +27,7 @@
 
 <br>
 
-DirectPixels talks directly to native OS display servers and composites BGRA8888 pixel surfaces in managed SIMD code without Electron, GTK, Qt, Avalonia, SDL, or OpenGL overhead.
+Built for latency-sensitive native desktop tools, editors, and utilities that want `0.70 ms` 1080p frames, `0 B` per-frame allocations, and a `1.31 MiB` standalone binary without Electron, GTK, Qt, Avalonia, SDL, or OpenGL overhead. DirectPixels talks directly to native OS display servers and composites BGRA8888 pixel surfaces in managed SIMD code.
 
 ## Features
 
