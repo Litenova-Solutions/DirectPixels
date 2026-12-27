@@ -9,7 +9,6 @@
 
   <p>
     <a href="https://www.nuget.org/packages/DirectPixels.Abstractions"><img src="https://img.shields.io/nuget/v/DirectPixels.Abstractions?color=EFA73A&labelColor=0F1B33&label=NuGet" alt="NuGet"></a>
-    <a href="https://www.nuget.org/packages/DirectPixels.Abstractions"><img src="https://img.shields.io/nuget/dt/DirectPixels.Abstractions?color=EFA73A&labelColor=0F1B33&label=Downloads" alt="NuGet Downloads"></a>
     <a href="https://github.com/Litenova-Solutions/DirectPixels/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/Litenova-Solutions/DirectPixels/ci.yml?branch=main&label=CI&labelColor=0F1B33" alt="CI"></a>
     <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-0F1B33.svg" alt="License: MIT"></a>
     <a href="#building"><img src="https://img.shields.io/badge/.NET%2011-Native%20AOT-EFA73A.svg?labelColor=0F1B33" alt=".NET 11 Native AOT"></a>
