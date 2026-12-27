@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>DirectPixels.Raster</RootNamespace>
+    <AssemblyName>DirectPixels.Raster</AssemblyName>
+    <PackageId>DirectPixels.Raster</PackageId>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <Description>Cross-platform SIMD BGRA8888 2D software compositor and headless offscreen window surface for DirectPixels.</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\DirectPixels.Abstractions\DirectPixels.Abstractions.csproj" />
+  </ItemGroup>
+</Project>

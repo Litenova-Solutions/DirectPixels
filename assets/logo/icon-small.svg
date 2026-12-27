@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-label="DirectPixels">
+  <title>DirectPixels</title>
+  <rect width="240" height="240" fill="#0F1B33"/>
+  <g transform="translate(30 30) scale(0.75)">
+    <path fill="#F6F7FA" fill-rule="evenodd" d="M44 0H226A14 14 0 0 1 240 14V226A14 14 0 0 1 226 240H14A14 14 0 0 1 0 226V44H20V217A3 3 0 0 0 23 220H217A3 3 0 0 0 220 217V23A3 3 0 0 0 217 20H44ZM92 46H112V170H38V96H92ZM92 116H58V150H92Z"/><path fill="#EFA73A" fill-rule="evenodd" d="M7 0H28V28H0V7A7 7 0 0 1 7 0ZM128 70H202V144H148V194H128ZM148 90V124H182V90Z"/>
+  </g>
+</svg>

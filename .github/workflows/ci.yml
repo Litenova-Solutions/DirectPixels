@@ -1,0 +1,88 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Build, Test, AOT Smoke & Pack (linux-x64)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Install Native AOT build tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends clang zlib1g-dev
+
+      - name: Setup .NET SDK
+        uses: actions/setup-dotnet@v6
+        with:
+          global-json-file: global.json
+
+      - name: Build solution (Release, warnings as errors)
+        run: dotnet build DirectPixels.slnx -c Release --warnaserror
+
+      - name: Run xUnit tests
+        run: dotnet test tests/DirectPixels.Tests/DirectPixels.Tests.csproj -c Release --no-build --verbosity normal
+
+      - name: Publish and run Native AOT smoke binary
+        run: |
+          dotnet publish smoke/DirectPixels.Smoke.Aot/DirectPixels.Smoke.Aot.csproj -c Release -r linux-x64 -o artifacts/smoke
+          ./artifacts/smoke/DirectPixels.Smoke.Aot
+
+      - name: Pack NuGet packages
+        run: dotnet pack DirectPixels.slnx -c Release --no-build -o artifacts/packages
+
+      - name: Verify standalone NuGet consumer Native AOT publish
+        run: |
+          CONSUMER_DIR="$RUNNER_TEMP/dp-consumer"
+          mkdir -p "$CONSUMER_DIR"
+          VERSION=$(sed -n 's|.*<VersionPrefix>\([^<]*\)</VersionPrefix>.*|\1|p' src/Directory.Build.props | head -n 1 | tr -d '[:space:]')
+          cat > "$CONSUMER_DIR/Consumer.csproj" <<EOF
+          <Project Sdk="Microsoft.NET.Sdk">
+            <PropertyGroup>
+              <OutputType>Exe</OutputType>
+              <TargetFramework>net11.0</TargetFramework>
+              <PublishAot>true</PublishAot>
+              <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+              <Nullable>enable</Nullable>
+              <ImplicitUsings>enable</ImplicitUsings>
+            </PropertyGroup>
+            <ItemGroup>
+              <PackageReference Include="DirectPixels.Wayland" Version="$VERSION" />
+            </ItemGroup>
+          </Project>
+          EOF
+          cat > "$CONSUMER_DIR/Program.cs" <<'EOF'
+          using DirectPixels.Abstractions.Pixels;
+          using DirectPixels.Abstractions.Windowing;
+          using DirectPixels.Raster;
+          using DirectPixels.Wayland;
+
+          IWindowFactory wayland = WaylandWindowFactory.CreateDefault();
+          using IWindow surface = OffscreenWindowFactory.CreateSurface(32, 32);
+          surface.PrepareFrame();
+          surface.Canvas.Clear(new PixelColor(8, 17, 33));
+          surface.Canvas.FillRect(4, 4, 8, 8, new PixelColor(239, 167, 58));
+          surface.Present();
+          byte[] rgb = new byte[32 * 32 * 3];
+          surface.Canvas.CopyRgb24To(rgb);
+          if (rgb[((4 * 32) + 4) * 3] != 239) return 1;
+          Console.WriteLine($"NuGet AOT consumer OK | WaylandAvailable={wayland.IsAvailable}");
+          return 0;
+          EOF
+          dotnet publish "$CONSUMER_DIR/Consumer.csproj" -c Release -r linux-x64 --source "$PWD/artifacts/packages" --source https://api.nuget.org/v3/index.json -o "$CONSUMER_DIR/out"
+          "$CONSUMER_DIR/out/Consumer"

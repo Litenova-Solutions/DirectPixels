@@ -1,0 +1,16 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/DirectPixels.Abstractions/DirectPixels.Abstractions.csproj" />
+    <Project Path="src/DirectPixels.Raster/DirectPixels.Raster.csproj" />
+    <Project Path="src/DirectPixels.Wayland/DirectPixels.Wayland.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/DirectPixels.Tests/DirectPixels.Tests.csproj" />
+  </Folder>
+  <Folder Name="/smoke/">
+    <Project Path="smoke/DirectPixels.Smoke.Aot/DirectPixels.Smoke.Aot.csproj" />
+  </Folder>
+  <Folder Name="/samples/">
+    <Project Path="samples/DirectPixels.Samples.Minimal/DirectPixels.Samples.Minimal.csproj" />
+  </Folder>
+</Solution>

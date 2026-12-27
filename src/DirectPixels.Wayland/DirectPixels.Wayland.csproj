@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>DirectPixels.Wayland</RootNamespace>
+    <AssemblyName>DirectPixels.Wayland</AssemblyName>
+    <PackageId>DirectPixels.Wayland</PackageId>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <Description>Direct Linux Wayland wl_shm, xdg-shell, fractional scaling, libxkbcommon, clipboard, and drag-and-drop backend for DirectPixels.</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\DirectPixels.Abstractions\DirectPixels.Abstractions.csproj" />
+    <ProjectReference Include="..\DirectPixels.Raster\DirectPixels.Raster.csproj" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>DirectPixels.Abstractions</RootNamespace>
+    <AssemblyName>DirectPixels.Abstractions</AssemblyName>
+    <PackageId>DirectPixels.Abstractions</PackageId>
+    <Description>OS-agnostic windowing, input, clipboard, and 2D pixel canvas contracts for Native AOT .NET applications.</Description>
+  </PropertyGroup>
+</Project>

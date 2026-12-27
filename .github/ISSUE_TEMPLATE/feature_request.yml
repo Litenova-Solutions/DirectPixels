@@ -1,0 +1,18 @@
+name: Feature Request
+description: Propose a new backend, canvas capability, or windowing feature.
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Use Case
+      description: Describe the application scenario that needs this capability.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed API or Behavior
+      description: Outline the contract change or backend support you have in mind.
+    validations:
+      required: true
