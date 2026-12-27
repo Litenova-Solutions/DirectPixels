@@ -6,4 +6,4 @@ DirectPixels follows a straightforward standard of conduct across issues, pull r
 - Focus feedback on the technical work, not on individuals.
 - Harassment, personal attacks, and discriminatory behavior are not tolerated.
 
-To report conduct concerns, email `support@litenova.dev`.
+To report conduct concerns, email `info@litenova.solutions`.

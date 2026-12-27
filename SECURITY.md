@@ -11,6 +11,6 @@ Please do not open public GitHub issues for security vulnerabilities (such as me
 Instead, report vulnerabilities privately through either:
 
 - GitHub Security Advisories: [Report a vulnerability](https://github.com/Litenova-Solutions/DirectPixels/security/advisories/new)
-- Email: `support@litenova.dev`
+- Email: `info@litenova.solutions`
 
 Include a clear description of the issue, affected package and version, and a minimal reproduction if available. We will acknowledge receipt promptly and coordinate a fix and disclosure timeline.
