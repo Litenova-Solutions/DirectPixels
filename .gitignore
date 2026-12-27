@@ -8,4 +8,5 @@ obj/
 *.snupkg
 artifacts/
 TestResults/
+BenchmarkDotNet.Artifacts/
 .agents/

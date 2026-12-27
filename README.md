@@ -16,6 +16,7 @@
 
   <p>
     <a href="#features">Features</a> &middot;
+    <a href="#performance">Performance</a> &middot;
     <a href="#packages">Packages</a> &middot;
     <a href="#installation">Installation</a> &middot;
     <a href="#quick-start">Quick Start</a> &middot;
@@ -34,6 +35,38 @@ DirectPixels talks directly to native OS display servers and composites BGRA8888
 - **SIMD 2D software compositor:** Hardware-accelerated `Vector256` and `Vector128` BGRA8888 solid fills, straight-alpha blending, nested clip stacks, RGBA image and tinted-mask blitting with mirroring/bilinear scaling, raw BGRA span blitting, and minimal damage-rect tracking.
 - **Direct Linux Wayland backend:** Speaks `libwayland-client`, `wl_shm` multi-buffering, `xdg-shell`, `zxdg_decoration_manager_v1`, `wp_fractional_scale_v1`, `wp_viewporter`, `wp_cursor_shape_v1`, `xdg_activation_v1`, `libxkbcommon`, and `wl_data_device` clipboard and drag-and-drop with borderless custom chrome support.
 - **Deterministic headless offscreen surface:** Ships an offscreen `IWindow` implementation backed by the exact same SIMD rasterizer for unit tests, CI visual regression dumps, and headless rendering.
+
+## Performance
+
+Measured on Linux (`Ubuntu 26.04.1 LTS`, `AMD Ryzen Threadripper PRO 5955WX`, `.NET 11.0.1`, `x86-64-v3`).
+
+### Native AOT Footprint and Cold Startup (`DirectPixels.Smoke.Aot`, `linux-x64`)
+
+| Metric | Measured |
+| --- | --- |
+| Stripped Native AOT binary size | `1.31 MiB` (`1,376,264` bytes) |
+| Link-time ELF shared libraries (`ldd`) | `libc.so.6`, `libm.so.6` only |
+| Cold headless offscreen first frame | `0.35 ms` median (`0.31-0.38 ms`) |
+| Cold live Wayland first frame (`720x480` physical at `1.50x` scale) | `3.26-5.84 ms` |
+
+### 1080p SIMD 2D Composition (`BenchmarkDotNet v0.16.0-preview.2`, `[MemoryDiagnoser]`)
+
+| Benchmark (`1920x1080` BGRA8888, `8.29 MB` frame) | Mean | Error | Allocated |
+| --- | ---: | ---: | ---: |
+| `Clear 1080p (SIMD)` | `90.18 us` | `0.15 us` | `0 B` |
+| `FillRect Opaque 1080p (SIMD)` | `94.30 us` | `0.08 us` | `0 B` |
+| `FillRect Alpha-Blend 1080p (SIMD)` | `614.76 us` | `0.27 us` | `0 B` |
+| `BlitTintedMask 500 Glyphs (12x16)` | `509.26 us` | `1.01 us` | `0 B` |
+| `BlitImage Bilinear 720p to 1080p` | `1,617.75 us` | `13.43 us` | `8,722 B` |
+| `Composite Full 1080p Desktop Frame` | `703.69 us` | `1.31 us` | `0 B` |
+
+A full `1080p` desktop workbench frame (backdrop clear, top bar, sidebar, table, 20 rows, progress bars, inspector panel, and 500 anti-aliased glyph blits) composes in `0.70 ms` with zero managed allocations, well inside both `16.6 ms` (60 Hz) and `8.3 ms` (120 Hz) frame budgets.
+
+Reproduce locally:
+
+```bash
+dotnet run --project benchmarks/DirectPixels.Benchmarks/DirectPixels.Benchmarks.csproj -c Release -- --filter "*"
+```
 
 ## Packages
 

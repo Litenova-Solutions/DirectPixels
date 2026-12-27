@@ -13,4 +13,7 @@
   <Folder Name="/samples/">
     <Project Path="samples/DirectPixels.Samples.Minimal/DirectPixels.Samples.Minimal.csproj" />
   </Folder>
+  <Folder Name="/benchmarks/">
+    <Project Path="benchmarks/DirectPixels.Benchmarks/DirectPixels.Benchmarks.csproj" />
+  </Folder>
 </Solution>
